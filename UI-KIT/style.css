@@ -1,0 +1,177 @@
+/* 
+   UI KIT - Sistema de Gestión de Rescates
+   Colores: crema (base) y morado oscuro (botones)
+   Autor: Byron Ruben Clemente Borbor
+   */
+
+
+/* 1. VARIABLES (colores y medidas)*/
+:root {
+  --color-base: #f3dbc3;        /* crema: fondo de la página */
+  --color-surface: #fffaf4;     /* crema claro: tarjetas y campos */
+  --color-primary: #8a22bd;     /* morado oscuro */
+  --color-primary-dark: #6b1a93;
+  --color-secondary: #e8c39e;   
+  --color-success: #25682c;
+  --color-error: #b3261e;
+  --color-warning: #f5b700;
+  --color-text: #2d1b3d;
+  --color-border: #a67c52;
+
+  --font-base: "Segoe UI", Arial, sans-serif;
+  --radius: 8px;
+  --shadow: 0 4px 12px rgba(45, 27, 61, 0.2);
+}
+
+
+/* 2. BASE */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  line-height: 1.5;
+  color: var(--color-text);
+  background-color: var(--color-base);
+}
+
+h1, h2, h3 { margin: 0 0 1rem; }
+h2 { color: var(--color-primary-dark); }
+
+/* Se ve en qué elemento estás cuando navegas con el teclado */
+:focus-visible {
+  outline: 3px solid var(--color-primary-dark);
+  outline-offset: 2px;
+}
+
+
+/* 3. DISEÑO DE LA PÁGINA */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+/* Las columnas se acomodan solas según el ancho de la pantalla */
+.grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+
+/* Fila de elementos (botones, etiquetas) */
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.header {
+  padding: 1.5rem 0;
+  color: var(--color-base);
+  background-color: var(--color-primary-dark);
+}
+
+
+/*  4. BOTONES */
+.btn {
+  padding: 0.7rem 1.5rem;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background-color: var(--color-primary);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.btn:hover {
+  background-color: var(--color-primary-dark);
+  box-shadow: var(--shadow);
+}
+
+.btn:focus-visible {
+  box-shadow: 0 0 0 4px rgba(181, 50, 233, 0.5);
+}
+
+/* Cada tipo de botón solo cambia los colores */
+.btn-secondary { color: var(--color-text); background-color: var(--color-secondary); }
+.btn-secondary:hover { background-color: #d9ae82; }
+
+.btn-danger { background-color: var(--color-error); }
+.btn-danger:hover { background-color: #8f1e18; }
+
+
+/* 5. FORMULARIOS  */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.form-label { font-weight: 600; }
+
+/* Input y select usan la misma clase */
+.form-control {
+  padding: 0.6rem 1rem;
+  font: inherit;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+/* Sombra al hacer clic en el campo */
+.form-control:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(181, 50, 233, 0.4);
+}
+
+
+/* 6. TARJETAS */
+.card {
+  padding: 1rem;
+  background-color: var(--color-surface);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+}
+
+.card h3 { margin-bottom: 0.25rem; }
+.card p { margin: 0 0 0.75rem; }
+
+
+/* 7. ETIQUETAS (badges) */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  border-radius: 999px;
+}
+
+.badge-high   { color: #8f1e18; background-color: #fbd5d0; }
+.badge-medium { color: #5c4300; background-color: #ffe9a8; }
+.badge-low    { color: #1d4d24; background-color: #cfe9d3; }
+
+
+/* 8. ALERTAS  */
+.alert {
+  padding: 1rem;
+  margin-bottom: 1rem;
+  border-left: 6px solid var(--alert-color);
+  border-radius: var(--radius);
+}
+
+.alert-success { --alert-color: var(--color-success); color: #1d4d24; background-color: #d9eedc; }
+.alert-error   { --alert-color: var(--color-error); color: #8f1e18; background-color: #fbd5d0; }
+.alert-warning { --alert-color: var(--color-warning); color: #5c4300; background-color: #ffe9a8; }
+
+
+/* 9. PANTALLAS PEQUEÑAS */
+@media (max-width: 600px) {
+  .btn { width: 100%; }   /* botones de ancho completo en el celular */
+}
