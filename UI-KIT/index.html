@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Kit - Sistema de Gestión de Rescates</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <h1>UI Kit</h1>
+      <p>Componentes reutilizables</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!--BOTONES-->
+    <section>
+      <h2>Botones</h2>
+      <div class="row">
+        <button type="button" class="btn">Primario</button>
+        <button type="button" class="btn btn-secondary">Secundario</button>
+        <button type="button" class="btn btn-danger">Peligro</button>
+      </div>
+    </section>
+
+    <!--FORMULARIOS-->
+    <section>
+      <h2>Formularios</h2>
+      <form action="#" method="post">
+        <div class="form-group">
+          <label class="form-label" for="titulo">Título del caso</label>
+          <input class="form-control" type="text" id="titulo" placeholder="Ej: Perro herido en el parque">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="categoria">Categoría</label>
+          <select class="form-control" id="categoria">
+            <option>Perros</option>
+            <option>Gatos</option>
+            <option>Fauna Silvestre</option>
+          </select>
+        </div>
+        <button type="submit" class="btn">Enviar</button>
+      </form>
+    </section>
+
+    <!--TARJETAS-->
+    <section>
+      <h2>Tarjetas</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Max</h3>
+          <p>Perro · 2 años · Portoviejo</p>
+          <span class="badge badge-high">Urgencia alta</span>
+        </article>
+        <article class="card">
+          <h3>Luna</h3>
+          <p>Gata · 1 año · Manta</p>
+          <span class="badge badge-medium">Urgencia media</span>
+        </article>
+        <article class="card">
+          <h3>Toby</h3>
+          <p>Perro · 6 meses · Montecristi</p>
+          <span class="badge badge-low">Urgencia baja</span>
+        </article>
+      </div>
+    </section>
+
+    <!--ETIQUETAS-->
+    <section>
+      <h2>Etiquetas de urgencia</h2>
+      <div class="row">
+        <span class="badge badge-high">Alta</span>
+        <span class="badge badge-medium">Media</span>
+        <span class="badge badge-low">Baja</span>
+      </div>
+    </section>
+
+    <!--ALERTAS-->
+    <section>
+      <h2>Alertas</h2>
+      <div class="alert alert-success" role="status">Reporte registrado correctamente.</div>
+      <div class="alert alert-error" role="alert">No se pudo guardar el caso.</div>
+      <div class="alert alert-warning" role="status">Hay 5 casos pendientes.</div>
+    </section>
+
+  </main>
+
+</body>
+</html>
