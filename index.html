@@ -5,15 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Dashboard principal del sistema de control de rescate y adopción animal.">
   <title>Inicio - Rescate y Adopción Animal</title>
+  <link rel="stylesheet" href="UI-KIT/style.css">
+  <link rel="stylesheet" href="css/layout.css">
 </head>
 <body>
-  <header>
-    <img src="assets/img/logo.png" alt="Logo del Sistema de Rescate y Adopción Animal" width="64" height="64">
-    <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-    <p>Refugio Huellas de Esperanza</p>
+
+  <header class="header">
+    <div class="container">
+      <img src="assets/img/logo.svg" alt="Logo del Sistema de Rescate y Adopción Animal" width="64" height="64">
+      <div>
+        <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+        <p>Refugio Huellas de Esperanza</p>
+      </div>
+    </div>
   </header>
 
-  <nav aria-label="Menú principal">
+  <nav class="navbar" aria-label="Menú principal">
     <ul>
       <li><a href="index.html" aria-current="page">Inicio</a></li>
       <li><a href="reportar.html">Reportar animal</a></li>
@@ -21,45 +28,70 @@
     </ul>
   </nav>
 
-  <main>
+  <main class="container">
+
     <section>
-      <h2>Bienvenidos</h2>
-      <p>
-        Esta plataforma permite registrar y dar seguimiento a los casos de rescate de animales.
-      </p>
-      <p>
-        ¿Encontraste un animal que necesita ayuda?
-        <a href="reportar.html">Registra un reporte aquí</a>.
-      </p>
+      <h2>Bienvenido al sistema</h2>
+      <article class="card">
+        <h3>Ayuda a un animal</h3>
+        <p>
+          Esta plataforma permite registrar y dar seguimiento a los casos de rescate,
+          desde que un ciudadano informa la situación hasta que el animal encuentra un hogar.
+        </p>
+        <a class="btn" href="reportar.html">Reportar un animal</a>
+      </article>
     </section>
 
     <section>
       <h2>Resumen del refugio</h2>
-      <article>
-        <h3>Casos activos</h3>
-        <p>12 casos de rescate en proceso de atención.</p>
-      </article>
-      <article>
-        <h3>Animales en recuperación</h3>
-        <p>8 animales bajo cuidado veterinario.</p>
-      </article>
-      <article>
-        <h3>Adopciones realizadas</h3>
-        <p>25 animales adoptados este año.</p>
-      </article>
-      <article>
-        <h3>Casos pendientes</h3>
-        <p>5 reportes esperando asignación de voluntarios.</p>
+      <div class="dashboard">
+        <article class="card">
+          <h3>Casos activos</h3>
+          <p class="stat-number">12</p>
+          <p>Casos de rescate en proceso.</p>
+        </article>
+        <article class="card">
+          <h3>En recuperación</h3>
+          <p class="stat-number">8</p>
+          <p>Animales bajo cuidado veterinario.</p>
+        </article>
+        <article class="card">
+          <h3>Adopciones</h3>
+          <p class="stat-number">25</p>
+          <p>Animales adoptados este año.</p>
+        </article>
+        <article class="card">
+          <h3>Pendientes</h3>
+          <p class="stat-number">5</p>
+          <p>Reportes sin voluntario asignado.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>¿Cómo funciona?</h2>
+      <article class="card">
+        <h3>Proceso de rescate</h3>
+        <ol class="steps">
+          <li>El ciudadano registra un reporte con la ubicación y descripción del animal.</li>
+          <li>El administrador asigna voluntarios y veterinarios al caso.</li>
+          <li>El veterinario evalúa al animal y registra diagnóstico y tratamiento.</li>
+          <li>Una vez recuperado, el animal queda disponible para adopción.</li>
+        </ol>
       </article>
     </section>
+
   </main>
 
-  <footer>
-    <p>&copy; 2026 Refugio Huellas de Esperanza. Universidad Técnica de Manabí - Desarrollo de Sistemas Informáticos.</p>
-    <address>
-      Contacto: refugiohuellas@refugio.com | Tel: 0987 654 321
-    </address>
-    <p>Autor: Byron Ruben Clemente Borbor - Quinto semestre, paralelo A</p>
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Refugio Huellas de Esperanza. Universidad Técnica de Manabí.</p>
+      <address>
+        Contacto: <a href="mailto:bclemente2210@utm.edu.ec">bclemente2210@utm.edu.ec</a> | Tel: 0992936455
+      </address>
+      <p>Autor: Byron Ruben Clemente Borbor</p>
+    </div>
   </footer>
+
 </body>
 </html>

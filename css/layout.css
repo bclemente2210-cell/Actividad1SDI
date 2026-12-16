@@ -1,0 +1,221 @@
+/* 
+   LAYOUT RESPONSIVE - Sistema de Control de Rescate y Adopción
+   Se usa junto con UI-KIT/style.css 
+   Este archivo solo organiza la estructura: Flexbox, Grid y media queries
+   Autor: Byron Ruben Clemente Borbor
+  
+   Índice
+   1. Ajustes generales
+   2. Encabezado y barra de navegación (Flexbox)
+   3. Dashboard (CSS Grid)
+   4. Formulario
+   5. Tabla
+   6. Pie de página
+   7. Tablet (hasta 1024px)
+   8. Móvil (menos de 768px)
+   */
+
+
+/* -- 1. AJUSTES GENERALES --- */
+img { max-width: 100%; height: auto; }
+
+main section { margin-bottom: 2rem; }
+
+/* Separación entre tarjetas consecutivas (no afecta a las del dashboard) */
+section > .card + .card { margin-top: 1.5rem; }
+
+/* Enlace con aspecto de botón */
+a.btn { display: inline-block; text-decoration: none; }
+
+.form-control { width: 100%; }
+textarea.form-control { resize: vertical; }
+
+
+/* -- 2. ENCABEZADO Y NAVEGACIÓN (Flexbox) -- */
+.header .container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.header h1 { margin-bottom: 0.25rem; font-size: 1.75rem; }
+.header p { margin: 0; }
+
+.navbar { background-color: var(--color-secondary); }
+
+.navbar ul {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 auto;
+  padding: 0.75rem 1rem;
+  max-width: 1000px;
+  list-style: none;
+}
+
+.navbar a {
+  display: block;
+  padding: 0.6rem 1.2rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+
+.navbar a:hover { background-color: var(--color-surface); }
+
+.navbar a[aria-current="page"] {
+  color: #fff;
+  background-color: var(--color-primary);
+}
+
+
+/* -- 3. DASHBOARD (CSS Grid) -- */
+.dashboard {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: repeat(4, 1fr);   /* escritorio: 4 columnas */
+}
+
+.stat-number {
+  margin: 0;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.steps { margin: 0; padding-left: 1.25rem; }
+
+
+/* -- 4. FORMULARIO -- */
+.fieldset {
+  margin: 0 0 1.5rem;
+  padding: 1rem;
+  border: 2px solid var(--color-secondary);
+  border-radius: var(--radius);
+}
+
+.fieldset legend { padding: 0 0.5rem; font-weight: 700; color: var(--color-primary-dark); }
+
+/* Campos en 2 columnas en escritorio */
+.form-grid {
+  display: grid;
+  gap: 0 1.5rem;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+.form-grid .full { grid-column: 1 / -1; }
+
+.radio-row { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.radio-row label { display: flex; align-items: center; gap: 0.4rem; }
+
+.form-actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+
+/* -- 5. TABLA -- */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table caption {          /* el título ya está en el h3: se deja solo para lectores de pantalla */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.table th[scope="row"],
+.table td[data-label="Fecha"] { white-space: nowrap; }
+
+.table th,
+.table td {
+  padding: 0.75rem;
+  text-align: left;
+  border-bottom: 1px solid var(--color-secondary);
+}
+
+.table thead th { color: #fff; background-color: var(--color-primary); }
+.table tbody tr:nth-child(even) { background-color: rgba(232, 195, 158, 0.25); }
+
+.badge-status {
+  color: var(--color-text);
+  background-color: var(--color-secondary);
+  border-radius: var(--radius);
+}
+
+
+/* -- 6. PIE DE PÁGINA -- */
+.footer {
+  margin-top: 2rem;
+  padding: 1.5rem 1rem;
+  color: var(--color-base);
+  background-color: var(--color-text);
+}
+
+.footer .container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2rem;
+  justify-content: space-between;
+}
+
+.footer p, .footer address { margin: 0; font-style: normal; }
+.footer a { color: var(--color-secondary); }
+
+
+/* -- 7. TABLET (hasta 1024px) -- */
+@media (max-width: 1024px) {
+  .dashboard { grid-template-columns: repeat(2, 1fr); }   /* 2 columnas */
+
+  /* Tabla más compacta para que quepa sin scroll */
+  .table th, .table td { padding: 0.5rem; font-size: 0.9rem; }
+}
+
+
+/* -- 8. MÓVIL (menos de 768px) -- */
+@media (max-width: 767.98px) {
+
+  .header .container { flex-direction: column; text-align: center; }
+  .header h1 { font-size: 1.4rem; }
+
+  /* Menú en vertical */
+  .navbar ul { flex-direction: column; }
+  .navbar a { text-align: center; }
+
+  /* Dashboard y formulario en 1 columna */
+  .dashboard,
+  .form-grid { grid-template-columns: 1fr; }
+
+  .form-actions .btn { width: 100%; }
+
+  /* La tabla se convierte en tarjetas apiladas (sin scroll horizontal) */
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .table, .table tbody, .table tr, .table th, .table td { display: block; width: 100%; }
+
+  .table tr {
+    margin-bottom: 1rem;
+    border: 1px solid var(--color-secondary);
+    border-radius: var(--radius);
+  }
+
+  .table th, .table td { white-space: normal !important; border-bottom: 1px solid rgba(232, 195, 158, 0.5); }
+
+  .table th::before,
+  .table td::before {
+    content: attr(data-label);      /* muestra el nombre de la columna */
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+  }
+
+  .footer .container { flex-direction: column; }
+}

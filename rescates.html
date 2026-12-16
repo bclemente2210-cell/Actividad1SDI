@@ -5,15 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Listado de casos de rescate registrados en el refugio.">
   <title>Casos de rescate - Rescate y Adopción Animal</title>
+  <link rel="stylesheet" href="UI-KIT/style.css">
+  <link rel="stylesheet" href="css/layout.css">
 </head>
 <body>
-  <header>
-    <img src="assets/img/logo.png" alt="Logo del Sistema de Rescate y Adopción Animal" width="64" height="64">
-    <h1>Sistema de Control de Rescate y Adopción Animal</h1>
-    <p>Refugio Huellas de Esperanza</p>
+
+  <header class="header">
+    <div class="container">
+      <img src="assets/img/logo.svg" alt="Logo del Sistema de Rescate y Adopción Animal" width="64" height="64">
+      <div>
+        <h1>Sistema de Control de Rescate y Adopción Animal</h1>
+        <p>Refugio Huellas de Esperanza</p>
+      </div>
+    </div>
   </header>
 
-  <nav aria-label="Menú principal">
+  <nav class="navbar" aria-label="Menú principal">
     <ul>
       <li><a href="index.html">Inicio</a></li>
       <li><a href="reportar.html">Reportar animal</a></li>
@@ -21,14 +28,15 @@
     </ul>
   </nav>
 
-  <main>
+  <main class="container">
+
     <section>
       <h2>Casos de rescate registrados</h2>
-      <p>Lista de los reportes ingresados al sistema con su estado actual.</p>
+      <p>Listado de los reportes ingresados al sistema con su estado actual.</p>
 
-      <article>
+      <article class="card">
         <h3>Listado general</h3>
-        <table>
+        <table class="table">
           <caption>Casos de rescate registrados</caption>
           <thead>
             <tr>
@@ -43,55 +51,55 @@
           </thead>
           <tbody>
             <tr>
-              <th scope="row">RES-001</th>
-              <td>Perro herido en parque central</td>
-              <td>Perros</td>
-              <td>Alta</td>
-              <td>Parque Central, Portoviejo</td>
-              <td>2026-10-02</td>
-              <td>En atención veterinaria</td>
+              <th scope="row" data-label="Código">RES-001</th>
+              <td data-label="Título del caso">Perro herido en parque central</td>
+              <td data-label="Categoría">Perros</td>
+              <td data-label="Urgencia"><span class="badge badge-high">Alta</span></td>
+              <td data-label="Ubicación">Parque Central, Portoviejo</td>
+              <td data-label="Fecha">2026-10-02</td>
+              <td data-label="Estado"><span class="badge badge-status">En atención veterinaria</span></td>
             </tr>
             <tr>
-              <th scope="row">RES-002</th>
-              <td>Gatita abandonada en caja</td>
-              <td>Gatos</td>
-              <td>Media</td>
-              <td>Av. Universitaria, Manta</td>
-              <td>2026-10-05</td>
-              <td>En recuperación</td>
+              <th scope="row" data-label="Código">RES-002</th>
+              <td data-label="Título del caso">Gatita abandonada en caja</td>
+              <td data-label="Categoría">Gatos</td>
+              <td data-label="Urgencia"><span class="badge badge-medium">Media</span></td>
+              <td data-label="Ubicación">Av. Universitaria, Manta</td>
+              <td data-label="Fecha">2026-10-05</td>
+              <td data-label="Estado"><span class="badge badge-status">En recuperación</span></td>
             </tr>
             <tr>
-              <th scope="row">RES-003</th>
-              <td>Ave con ala lastimada</td>
-              <td>Fauna Silvestre</td>
-              <td>Alta</td>
-              <td>Sector La Poza, Portoviejo</td>
-              <td>2026-10-08</td>
-              <td>Rescate asignado</td>
+              <th scope="row" data-label="Código">RES-003</th>
+              <td data-label="Título del caso">Ave con ala lastimada</td>
+              <td data-label="Categoría">Fauna Silvestre</td>
+              <td data-label="Urgencia"><span class="badge badge-high">Alta</span></td>
+              <td data-label="Ubicación">Sector La Poza, Portoviejo</td>
+              <td data-label="Fecha">2026-10-08</td>
+              <td data-label="Estado"><span class="badge badge-status">Rescate asignado</span></td>
             </tr>
             <tr>
-              <th scope="row">RES-004</th>
-              <td>Cachorro en la vía</td>
-              <td>Perros</td>
-              <td>Baja</td>
-              <td>Barrio Los Esteros, Manta</td>
-              <td>2026-10-11</td>
-              <td>Disponible para adopción</td>
+              <th scope="row" data-label="Código">RES-004</th>
+              <td data-label="Título del caso">Cachorro en la vía</td>
+              <td data-label="Categoría">Perros</td>
+              <td data-label="Urgencia"><span class="badge badge-low">Baja</span></td>
+              <td data-label="Ubicación">Barrio Los Esteros, Manta</td>
+              <td data-label="Fecha">2026-10-11</td>
+              <td data-label="Estado"><span class="badge badge-status">Disponible para adopción</span></td>
             </tr>
             <tr>
-              <th scope="row">RES-005</th>
-              <td>Gato con signos de maltrato</td>
-              <td>Gatos</td>
-              <td>Alta</td>
-              <td>Ciudadela Los Ceibos, Portoviejo</td>
-              <td>2026-10-14</td>
-              <td>Reporte pendiente</td>
+              <th scope="row" data-label="Código">RES-005</th>
+              <td data-label="Título del caso">Gato con signos de maltrato</td>
+              <td data-label="Categoría">Gatos</td>
+              <td data-label="Urgencia"><span class="badge badge-high">Alta</span></td>
+              <td data-label="Ubicación">Ciudadela Los Ceibos, Portoviejo</td>
+              <td data-label="Fecha">2026-10-14</td>
+              <td data-label="Estado"><span class="badge badge-status">Reporte pendiente</span></td>
             </tr>
           </tbody>
         </table>
       </article>
 
-      <article>
+      <article class="card">
         <h3>Etapas del proceso de rescate</h3>
         <ul>
           <li>Reporte pendiente</li>
@@ -103,14 +111,18 @@
         </ul>
       </article>
     </section>
+
   </main>
 
-    <footer>
-    <p>&copy; 2026 Refugio Huellas de Esperanza. Universidad Técnica de Manabí - Desarrollo de Sistemas Informáticos.</p>
-    <address>
-      Contacto: refugiohuellas@refugio.com | Tel: 0987 654 321
-    </address>
-    <p>Autor: Byron Ruben Clemente Borbor - Quinto semestre, paralelo A</p>
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2026 Refugio Huellas de Esperanza. Universidad Técnica de Manabí.</p>
+      <address>
+        Contacto: <a href="mailto:bclemente2210@utm.edu.ec">bclemente2210@utm.edu.ec</a> | Tel: 0992936455
+      </address>
+      <p>Autor: Byron Ruben Clemente Borbor</p>
+    </div>
   </footer>
+
 </body>
 </html>
